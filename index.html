@@ -25,8 +25,7 @@ const MAXD=Math.max(...SEG.map(s=>s.d1));
 function reach(t){const u=Math.max(0,t-1.9);return 80*u+190*u*u} // accelerating: 疯狂
 function beat(t){let v=0;for(const b of [5.15,5.95,6.75,7.55]){const d=t-b;if(d>0&&d<.5)v+=Math.exp(-d*8)*Math.sin(d*24)*.5}return v}
 function sp(str,x,y,tr){let w=0;for(const c of str)w+=X.measureText(c).width+tr;w-=tr;let cx=x-w/2;X.textAlign='left';for(const c of str){X.fillText(c,cx,y);cx+=X.measureText(c).width+tr}X.textAlign='center'}
-const BLOT=[...Array(40)].map((_,i)=>.75+Math.random()*.5);
-const DRIPS=[...Array(7)].map((_,i)=>({x:P.x-300+i*100+(Math.random()-.5)*40,t0:5.4+Math.random()*.9,len:160+Math.random()*320,w:4+Math.random()*5}));
+const DRIPS=[...Array(7)].map((_,i)=>({x:P.x-300+i*100+(rnd()-.5)*40,t0:5.4+rnd()*.9,len:160+rnd()*320,w:4+rnd()*5}));
 window.draw=function(t){
  X.setTransform(1,0,0,1,0,0);X.fillStyle='#f4f1ec';X.fillRect(0,0,C.width,C.height);X.setTransform(S*D,0,0,S*D,OX*D,OY*D);
  const b=beat(t);const z=1+.1*eio(cl(t,2,7.2));const sh=b*8;
